@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achmad Dani Saputra | Portofolio</title>
+  <meta name="description" content="Portofolio Achmad Dani Saputra, Software Developer.">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Terapkan tema tersimpan sebelum halaman tampil, agar tidak ada kedip.
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="avatar" href="#top" aria-label="Beranda">AD</a>
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="#top" class="is-active">beranda</a>
+        <a href="#projects">proyek</a>
+        <a href="#contact">kontak</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">light</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="intro">
+      <h1>Achmad Dani Saputra.</h1>
+      <p class="role">Software Developer</p>
+      <p class="bio">
+        Mahasiswa tingkat akhir Teknik Informatika yang memiliki ketertarikan pada pengembangan perangkat lunak, khususnya backend dan full-stack web. Berpengalaman menggunakan Java Spring Boot, React, dan REST API melalui proyek serta magang, mulai dari perancangan, implementasi, hingga integrasi sistem. Berkomitmen untuk terus belajar dan membangun solusi perangkat lunak yang bermanfaat bagi pengguna.
+      </p>
+    </section>
+
+    <section id="projects" class="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Proyek</h2>
+      <div id="project-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <p>
+        Hubungi saya melalui
+        <a href="mailto:achmaddani912@gmail.com">email</a>,
+        <a href="https://github.com/AchmadDani" target="_blank" rel="noopener">GitHub</a>, atau
+        <a href="https://www.linkedin.com/in/achmad-dani-saputra/" target="_blank" rel="noopener">LinkedIn</a>.
+      </p>
+      <p class="muted">Bandung, Jawa Barat, Indonesia</p>
+    </div>
+  </footer>
+
+  <dialog id="gallery" class="gallery" aria-labelledby="gallery-title">
+    <div class="gallery-head">
+      <h3 id="gallery-title"></h3>
+      <button type="button" class="btn" id="gallery-close" aria-label="Tutup galeri">Tutup</button>
+    </div>
+    <figure class="gallery-figure">
+      <img id="gallery-img" alt="">
+      <figcaption id="gallery-caption"></figcaption>
+    </figure>
+    <div class="gallery-nav">
+      <button type="button" class="btn" id="gallery-prev" aria-label="Gambar sebelumnya">&larr;</button>
+      <span id="gallery-count" class="muted"></span>
+      <button type="button" class="btn" id="gallery-next" aria-label="Gambar berikutnya">&rarr;</button>
+    </div>
+  </dialog>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
