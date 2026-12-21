@@ -61,6 +61,8 @@
   height: auto;
   object-fit: contain;
   display: block;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .slider-arrow {

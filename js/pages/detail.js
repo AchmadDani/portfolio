@@ -89,7 +89,6 @@
   var prevBtn = document.getElementById("slider-prev");
   var nextBtn = document.getElementById("slider-next");
   var thumbsEl = document.getElementById("slider-thumbs");
-  var stageEl = document.querySelector(".slider-stage");
 
   var currentIndex = 0;
   var thumbBtns = [];
@@ -140,19 +139,6 @@
     if (e.key === "ArrowLeft") renderSlide(currentIndex - 1);
     if (e.key === "ArrowRight") renderSlide(currentIndex + 1);
   });
-
-  // Dukungan geser (swipe) untuk layar sentuh.
-  var touchStartX = 0;
-  stageEl.addEventListener("touchstart", function (e) {
-    touchStartX = e.changedTouches[0].clientX;
-  }, { passive: true });
-  stageEl.addEventListener("touchend", function (e) {
-    if (images.length < 2) return;
-    var dx = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(dx) > 40) {
-      renderSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1);
-    }
-  }, { passive: true });
 
   renderSlide(0);
 })();
