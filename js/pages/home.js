@@ -36,10 +36,7 @@
       card.appendChild(thumb);
 
       var body = el("div", { class: "card-body" });
-      var title = el("h3");
-      title.appendChild(el("a", { class: "card-title-link", href: href }, p.title));
-      body.appendChild(title);
-
+      body.appendChild(el("h3", null, p.title));
       body.appendChild(el("p", { class: "card-desc" }, p.description));
 
       if (p.tags && p.tags.length && typeof window.renderTechList === "function") {
@@ -47,7 +44,7 @@
       }
 
       var actions = el("div", { class: "card-actions" });
-      actions.appendChild(el("span", { class: "card-detail-btn", "aria-hidden": "true" }, "View details \u2192"));
+      actions.appendChild(el("a", { class: "card-detail-btn", href: href }, "View details \u2192"));
 
       if (p.repo) {
         actions.appendChild(el("a", {
@@ -81,15 +78,12 @@
       card.appendChild(thumb);
 
       var body = el("div", { class: "card-body" });
-      var title = el("h3");
-      title.appendChild(el("a", { class: "card-title-link", href: href }, a.title));
-      body.appendChild(title);
-
+      body.appendChild(el("h3", null, a.title));
       body.appendChild(el("p", { class: "achievement-org" }, a.organizer));
       body.appendChild(el("p", { class: "card-desc" }, a.description));
 
       var actions = el("div", { class: "card-actions" });
-      actions.appendChild(el("span", { class: "card-detail-btn", "aria-hidden": "true" }, "View details \u2192"));
+      actions.appendChild(el("a", { class: "card-detail-btn", href: href }, "View details \u2192"));
 
       if (a.url) {
         actions.appendChild(el("a", {
