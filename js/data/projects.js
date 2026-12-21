@@ -10,8 +10,8 @@ window.PROJECTS = [
     tags: ["Spring Boot", "JWT", "MinIO", "PostgreSQL", "REST API"],
     repo: "",
     images: [
-      { src: "assets/img/foodorder-01.webp", caption: "Dokumentasi API" },
-      { src: "assets/img/foodorder-02.webp", caption: "Struktur dan implementasi kode" }
+      { src: "assets/img/projects/foodorder-01.webp", caption: "Dokumentasi API" },
+      { src: "assets/img/projects/foodorder-02.webp", caption: "Struktur dan implementasi kode" }
     ]
   },
   {
@@ -24,13 +24,13 @@ window.PROJECTS = [
     tags: ["Next.js", "React", "TypeScript", "MQTT", "PostgreSQL", "Prisma", "IoT"],
     repo: "https://github.com/AchmadDani/smartmocaf-app",
     images: [
-      { src: "assets/img/smart-mocaf-01.webp", caption: "Dashboard admin" },
-      { src: "assets/img/smart-mocaf-02.webp", caption: "Monitor perangkat realtime" },
-      { src: "assets/img/smart-mocaf-03.webp", caption: "Daftar perangkat" },
-      { src: "assets/img/smart-mocaf-04.webp", caption: "Daftar pengguna" },
-      { src: "assets/img/smart-mocaf-05.webp", caption: "Dashboard pengguna" },
-      { src: "assets/img/smart-mocaf-06.webp", caption: "Detail perangkat" },
-      { src: "assets/img/smart-mocaf-07.webp", caption: "Riwayat fermentasi" }
+      { src: "assets/img/projects/smart-mocaf-01.webp", caption: "Dashboard admin" },
+      { src: "assets/img/projects/smart-mocaf-02.webp", caption: "Monitor perangkat realtime" },
+      { src: "assets/img/projects/smart-mocaf-03.webp", caption: "Daftar perangkat" },
+      { src: "assets/img/projects/smart-mocaf-04.webp", caption: "Daftar pengguna" },
+      { src: "assets/img/projects/smart-mocaf-05.webp", caption: "Dashboard pengguna" },
+      { src: "assets/img/projects/smart-mocaf-06.webp", caption: "Detail perangkat" },
+      { src: "assets/img/projects/smart-mocaf-07.webp", caption: "Riwayat fermentasi" }
     ]
   },
   {
@@ -42,8 +42,8 @@ window.PROJECTS = [
     tags: ["Laravel", "PHP", "MySQL", "REST API"],
     repo: "https://github.com/AchmadDani/detectpolution",
     images: [
-      { src: "assets/img/detectpolution-01.webp", caption: "Dashboard" },
-      { src: "assets/img/detectpolution-02.webp", caption: "Hasil pencarian" }
+      { src: "assets/img/projects/detectpolution-01.webp", caption: "Dashboard" },
+      { src: "assets/img/projects/detectpolution-02.webp", caption: "Hasil pencarian" }
     ]
   },
   {
@@ -55,11 +55,11 @@ window.PROJECTS = [
     tags: ["Java", "Swing", "MySQL", "MVC"],
     repo: "https://github.com/AchmadDani/ClickSnap",
     images: [
-      { src: "assets/img/clicksnap-01.webp", caption: "User panel" },
-      { src: "assets/img/clicksnap-02.webp", caption: "Purchase user" },
-      { src: "assets/img/clicksnap-03.webp", caption: "History transaction user" },
-      { src: "assets/img/clicksnap-04.webp", caption: "Manage products admin" },
-      { src: "assets/img/clicksnap-05.webp", caption: "History transaction all user (admin)" }
+      { src: "assets/img/projects/clicksnap-01.webp", caption: "User panel" },
+      { src: "assets/img/projects/clicksnap-02.webp", caption: "Purchase user" },
+      { src: "assets/img/projects/clicksnap-03.webp", caption: "History transaction user" },
+      { src: "assets/img/projects/clicksnap-04.webp", caption: "Manage products admin" },
+      { src: "assets/img/projects/clicksnap-05.webp", caption: "History transaction all user (admin)" }
     ]
   },
   {
@@ -71,14 +71,14 @@ window.PROJECTS = [
     tags: ["Kotlin", "Jetpack Compose", "Firebase", "SQLite", "MVVM"],
     repo: "https://github.com/AchmadDani/SahabatTani",
     images: [
-      { src: "assets/img/sahabat-tani-01.webp", caption: "Register page" },
-      { src: "assets/img/sahabat-tani-02.webp", caption: "Login page" },
-      { src: "assets/img/sahabat-tani-03.webp", caption: "Dashboard" },
-      { src: "assets/img/sahabat-tani-04.webp", caption: "Cek perkiraan panen" },
-      { src: "assets/img/sahabat-tani-05.webp", caption: "Daftar penyakit" },
-      { src: "assets/img/sahabat-tani-06.webp", caption: "Daftar penyakit tanaman" },
-      { src: "assets/img/sahabat-tani-07.webp", caption: "Detail penyakit" },
-      { src: "assets/img/sahabat-tani-08.webp", caption: "Riwayat tanam" }
+      { src: "assets/img/projects/sahabat-tani-01.webp", caption: "Register page" },
+      { src: "assets/img/projects/sahabat-tani-02.webp", caption: "Login page" },
+      { src: "assets/img/projects/sahabat-tani-03.webp", caption: "Dashboard" },
+      { src: "assets/img/projects/sahabat-tani-04.webp", caption: "Cek perkiraan panen" },
+      { src: "assets/img/projects/sahabat-tani-05.webp", caption: "Daftar penyakit" },
+      { src: "assets/img/projects/sahabat-tani-06.webp", caption: "Daftar penyakit tanaman" },
+      { src: "assets/img/projects/sahabat-tani-07.webp", caption: "Detail penyakit" },
+      { src: "assets/img/projects/sahabat-tani-08.webp", caption: "Riwayat tanam" }
     ]
   },
   {
@@ -90,11 +90,11 @@ window.PROJECTS = [
     tags: ["PHP Native", "JavaScript", "MySQL", "HTML", "CSS"],
     repo: "https://github.com/AchmadDani/MoneyTracker",
     images: [
-      { src: "assets/img/moneytracker-01.webp", caption: "Hero page" },
-      { src: "assets/img/moneytracker-02.webp", caption: "Dashboard" },
-      { src: "assets/img/moneytracker-03.webp", caption: "Catat pengeluaran" },
-      { src: "assets/img/moneytracker-04.webp", caption: "Catat pemasukan" },
-      { src: "assets/img/moneytracker-05.webp", caption: "Riwayat pencatatan" }
+      { src: "assets/img/projects/moneytracker-01.webp", caption: "Hero page" },
+      { src: "assets/img/projects/moneytracker-02.webp", caption: "Dashboard" },
+      { src: "assets/img/projects/moneytracker-03.webp", caption: "Catat pengeluaran" },
+      { src: "assets/img/projects/moneytracker-04.webp", caption: "Catat pemasukan" },
+      { src: "assets/img/projects/moneytracker-05.webp", caption: "Riwayat pencatatan" }
     ]
   }
 ];
