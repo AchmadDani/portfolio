@@ -2,7 +2,9 @@
   "use strict";
 
   var projects = window.PROJECTS || [];
+  var achievements = window.ACHIEVEMENTS || [];
   var grid = document.getElementById("project-grid");
+  var achievementGrid = document.getElementById("achievement-grid");
   var dialog = document.getElementById("gallery");
   var titleEl = document.getElementById("gallery-title");
   var imgEl = document.getElementById("gallery-img");
@@ -13,7 +15,7 @@
   var closeBtn = document.getElementById("gallery-close");
   var themeBtn = document.getElementById("theme-toggle");
 
-  var state = { project: null, index: 0 };
+  var state = { item: null, index: 0 };
 
   function el(tag, attrs, text) {
     var node = document.createElement(tag);
@@ -40,7 +42,7 @@
         alt: cover.caption,
         loading: "lazy"
       }));
-      thumb.addEventListener("click", function () { openGallery(pi, 0); });
+      thumb.addEventListener("click", function () { openGallery(p, 0); });
       card.appendChild(thumb);
 
       var body = el("div", { class: "card-body" });
@@ -56,7 +58,7 @@
       var actions = el("div", { class: "card-actions" });
       var galleryBtn = el("button", { class: "link-btn", type: "button" },
         "Lihat galeri (" + p.images.length + ")");
-      galleryBtn.addEventListener("click", function () { openGallery(pi, 0); });
+      galleryBtn.addEventListener("click", function () { openGallery(p, 0); });
       actions.appendChild(galleryBtn);
 
       if (p.repo) {
@@ -74,21 +76,67 @@
     });
   }
 
+  /* ---------- Kartu achievement ---------- */
+  function renderAchievements() {
+    if (!achievementGrid) return;
+    achievements.forEach(function (a) {
+      var card = el("article", { class: "card" });
+
+      var thumb = el("button", {
+        class: "card-thumb",
+        type: "button",
+        "aria-label": "Buka galeri " + a.title
+      });
+      var cover = a.images[0];
+      thumb.appendChild(el("img", {
+        src: cover.src,
+        alt: cover.caption,
+        loading: "lazy"
+      }));
+      thumb.addEventListener("click", function () { openGallery(a, 0); });
+      card.appendChild(thumb);
+
+      var body = el("div", { class: "card-body" });
+      body.appendChild(el("h3", null, a.title));
+      body.appendChild(el("p", { class: "achievement-org" }, a.organizer));
+      body.appendChild(el("p", null, a.description));
+
+      var actions = el("div", { class: "card-actions" });
+      var galleryBtn = el("button", { class: "link-btn", type: "button" },
+        "Lihat galeri (" + a.images.length + ")");
+      galleryBtn.addEventListener("click", function () { openGallery(a, 0); });
+      actions.appendChild(galleryBtn);
+
+      if (a.url) {
+        actions.appendChild(el("a", {
+          href: a.url,
+          target: "_blank",
+          rel: "noopener",
+          class: "repo-link"
+        }, (a.urlLabel || "Website") + " \u2197"));
+      }
+      body.appendChild(actions);
+
+      card.appendChild(body);
+      achievementGrid.appendChild(card);
+    });
+  }
+
   /* ---------- Galeri ---------- */
   function showSlide() {
-    var p = state.project;
-    var img = p.images[state.index];
-    titleEl.textContent = p.title;
+    var item = state.item;
+    var img = item.images[state.index];
+    titleEl.textContent = item.title;
     imgEl.src = img.src;
     imgEl.alt = img.caption;
     capEl.textContent = img.caption;
-    countEl.textContent = (state.index + 1) + " / " + p.images.length;
-    prevBtn.disabled = p.images.length < 2;
-    nextBtn.disabled = p.images.length < 2;
+    countEl.textContent = (state.index + 1) + " / " + item.images.length;
+    prevBtn.disabled = item.images.length < 2;
+    nextBtn.disabled = item.images.length < 2;
   }
 
-  function openGallery(pi, index) {
-    state.project = projects[pi];
+  function openGallery(item, index) {
+    state.item = item;
     state.index = index;
     showSlide();
     if (typeof dialog.showModal === "function") dialog.showModal();
@@ -96,7 +144,7 @@
   }
 
   function step(delta) {
-    var n = state.project.images.length;
+    var n = state.item.images.length;
     state.index = (state.index + delta + n) % n;
     showSlide();
   }
@@ -122,8 +170,9 @@
   }
 
   function syncThemeLabel() {
-    // Label menampilkan tema yang akan diaktifkan jika diklik.
-    themeBtn.textContent = currentTheme() === "dark" ? "light" : "dark";
+    var label = currentTheme() === "dark" ? "Ganti ke tema terang" : "Ganti ke tema gelap";
+    themeBtn.setAttribute("aria-label", label);
+    themeBtn.setAttribute("title", label);
   }
 
   themeBtn.addEventListener("click", function () {
@@ -134,5 +183,6 @@
   });
 
   renderCards();
+  renderAchievements();
   syncThemeLabel();
 })();
