@@ -60,7 +60,10 @@
             href: p.badge.url,
             target: "_blank",
             rel: "noopener",
-            title: imgTip
+            title: imgTip,
+            "data-umami-event": "click-badge",
+            "data-umami-event-slug": p.id,
+            "data-umami-event-label": p.badge.alt || imgTip
           });
           badgeLink.appendChild(badgeImg);
           titleRow.appendChild(badgeLink);
@@ -95,14 +98,23 @@
       }
 
       var actions = el("div", { class: "card-actions" });
-      actions.appendChild(el("a", { class: "card-detail-btn", href: href }, tr("card.viewDetails", "View details \u2192")));
+      actions.appendChild(el("a", {
+        class: "card-detail-btn",
+        href: href,
+        "data-umami-event": "view-detail",
+        "data-umami-event-type": "project",
+        "data-umami-event-slug": p.id
+      }, tr("card.viewDetails", "View details \u2192")));
 
       if (p.repo) {
         actions.appendChild(el("a", {
           href: p.repo,
           target: "_blank",
           rel: "noopener",
-          class: "repo-link"
+          class: "repo-link",
+          "data-umami-event": "click-external",
+          "data-umami-event-slug": p.id,
+          "data-umami-event-target": "github"
         }, "GitHub \u2197"));
       }
       body.appendChild(actions);
@@ -135,14 +147,23 @@
       body.appendChild(el("p", { class: "card-desc" }, pick(a.description)));
 
       var actions = el("div", { class: "card-actions" });
-      actions.appendChild(el("a", { class: "card-detail-btn", href: href }, tr("card.viewDetails", "View details \u2192")));
+      actions.appendChild(el("a", {
+        class: "card-detail-btn",
+        href: href,
+        "data-umami-event": "view-detail",
+        "data-umami-event-type": "achievement",
+        "data-umami-event-slug": a.id
+      }, tr("card.viewDetails", "View details \u2192")));
 
       if (a.url) {
         actions.appendChild(el("a", {
           href: a.url,
           target: "_blank",
           rel: "noopener",
-          class: "repo-link"
+          class: "repo-link",
+          "data-umami-event": "click-external",
+          "data-umami-event-slug": a.id,
+          "data-umami-event-target": a.urlLabel || "website"
         }, (a.urlLabel || "Website") + " \u2197"));
       }
       body.appendChild(actions);

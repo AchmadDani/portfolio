@@ -21,6 +21,12 @@
     return typeof window.pickLang === "function" ? window.pickLang(val) : (val || "");
   }
 
+  function track(eventName, data) {
+    if (window.umami && typeof window.umami.track === "function") {
+      window.umami.track(eventName, data);
+    }
+  }
+
   function showToast(msg) {
     var toast = document.getElementById("site-toast");
     if (!toast) {
@@ -70,6 +76,7 @@
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
+          track("download-resume", { via: "command-palette" });
           showToast(tr("toast.resume", "Downloading resume..."));
         }
       },
@@ -80,6 +87,7 @@
         run: function () {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(email).then(function () {
+              track("copy-email", { via: "command-palette" });
               showToast(tr("toast.emailCopied", "Email copied: ") + email);
             }, function () {
               window.location.href = "mailto:" + email;
@@ -111,13 +119,19 @@
         group: tr("cmd.socialsGroup", "Socials"),
         title: "GitHub",
         hint: "@AchmadDani",
-        run: function () { window.open("https://github.com/AchmadDani", "_blank", "noopener"); }
+        run: function () {
+          track("click-social", { platform: "github", via: "command-palette" });
+          window.open("https://github.com/AchmadDani", "_blank", "noopener");
+        }
       },
       {
         group: tr("cmd.socialsGroup", "Socials"),
         title: "LinkedIn",
         hint: "achmad-dani-saputra",
-        run: function () { window.open("https://www.linkedin.com/in/achmad-dani-saputra/", "_blank", "noopener"); }
+        run: function () {
+          track("click-social", { platform: "linkedin", via: "command-palette" });
+          window.open("https://www.linkedin.com/in/achmad-dani-saputra/", "_blank", "noopener");
+        }
       }
     ];
 

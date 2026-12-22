@@ -90,6 +90,8 @@
       srcLink.target = "_blank";
       srcLink.rel = "noopener";
       srcLink.textContent = (slide.sourceLabel || "Source") + " \u2197";
+      srcLink.setAttribute("data-umami-event", "click-source");
+      srcLink.setAttribute("data-umami-event-slug", found.id);
       capEl.appendChild(srcLink);
     }
     countEl.textContent = (currentIndex + 1) + " / " + images.length;
@@ -156,6 +158,9 @@
         a.target = "_blank";
         a.rel = "noopener";
         a.textContent = item.label;
+        a.setAttribute("data-umami-event", "click-detail-link");
+        a.setAttribute("data-umami-event-slug", found.id);
+        a.setAttribute("data-umami-event-label", item.label.replace(/\s*\u2197$/, ""));
         linksEl.appendChild(a);
       });
       linksEl.hidden = false;
