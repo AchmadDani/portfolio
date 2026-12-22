@@ -28,8 +28,9 @@
 
   <header class="site-header">
     <div class="container header-row header-row--between">
-      <a id="back-link" class="back-nav-link" href="index.html">&larr; Back</a>
+      <a id="back-link" class="back-nav-link" href="index.html" data-i18n="nav.back">&larr; Back</a>
       <div class="nav-actions">
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
         <button id="cmd-trigger" class="cmd-trigger" type="button" aria-label="Open command palette"
           title="Quick search (Ctrl+K)">
           <kbd>Ctrl K</kbd>
@@ -92,12 +93,12 @@
       </section>
 
       <section class="detail-body">
-        <h2>Description</h2>
+        <h2 data-i18n="detail.description">Description</h2>
         <p id="detail-desc" class="detail-desc"></p>
         <p id="detail-highlight" class="highlight detail-highlight" hidden></p>
 
         <div id="detail-tech-wrap" class="detail-tech" hidden>
-          <h2>Tech Stack</h2>
+          <h2 data-i18n="detail.techStack">Tech Stack</h2>
           <div id="detail-tech"></div>
         </div>
 
@@ -106,20 +107,21 @@
     </article>
 
     <section id="detail-not-found" class="detail-empty" hidden>
-      <h1>Content not found</h1>
-      <p class="muted">The requested item does not exist in this portfolio.</p>
-      <a class="contact-btn" href="index.html">&larr; Back to home</a>
+      <h1 data-i18n="detail.notFoundTitle">Content not found</h1>
+      <p class="muted" data-i18n="detail.notFoundDesc">The requested item does not exist in this portfolio.</p>
+      <a class="contact-btn" href="index.html" data-i18n="detail.backHome">&larr; Back to home</a>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p class="muted contact-location">Bandung, Jawa Barat, Indonesia</p>
+      <p class="muted contact-location" data-i18n="footer.location">Bandung, West Java, Indonesia</p>
     </div>
   </footer>
 
   <script src="js/data/projects.js"></script>
   <script src="js/data/achievements.js"></script>
+  <script src="js/components/i18n.js"></script>
   <script src="js/components/theme.js"></script>
   <script src="js/components/tech-icons.js"></script>
   <script src="js/components/ambient.js"></script>

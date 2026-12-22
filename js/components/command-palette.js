@@ -1,4 +1,4 @@
-// Command Palette mini (Ctrl+K / Cmd+K) untuk navigasi & aksi cepat.
+// Command Palette mini (Ctrl+K / Cmd+K) untuk navigasi & aksi cepat (mendukung EN & ID).
 (function () {
   "use strict";
 
@@ -12,6 +12,14 @@
   var activeIdx = 0;
   var filtered = [];
   var toastTimer = null;
+
+  function tr(key, fallback) {
+    return typeof window.t === "function" ? window.t(key) : fallback;
+  }
+
+  function pick(val) {
+    return typeof window.pickLang === "function" ? window.pickLang(val) : (val || "");
+  }
 
   function showToast(msg) {
     var toast = document.getElementById("site-toast");
@@ -34,26 +42,26 @@
   function buildCommands() {
     var items = [
       {
-        group: "Navigation",
-        title: "Home",
-        hint: "Top of page",
+        group: tr("cmd.navGroup", "Navigation"),
+        title: tr("nav.home", "Home"),
+        hint: tr("cmd.homeHint", "Top of page"),
         run: function () { window.location.href = homePrefix + "#top"; }
       },
       {
-        group: "Navigation",
-        title: "Projects",
-        hint: "Featured work",
+        group: tr("cmd.navGroup", "Navigation"),
+        title: tr("nav.projects", "Projects"),
+        hint: tr("cmd.projectsHint", "Featured work"),
         run: function () { window.location.href = homePrefix + "#projects"; }
       },
       {
-        group: "Navigation",
-        title: "Achievements",
-        hint: "Awards & honors",
+        group: tr("cmd.navGroup", "Navigation"),
+        title: tr("nav.achievements", "Achievements"),
+        hint: tr("cmd.achievementsHint", "Awards & honors"),
         run: function () { window.location.href = homePrefix + "#achievements"; }
       },
       {
-        group: "Quick Actions",
-        title: "Download Resume",
+        group: tr("cmd.actionsGroup", "Quick Actions"),
+        title: tr("cmd.downloadResume", "Download Resume"),
         hint: "PDF",
         run: function () {
           var a = document.createElement("a");
@@ -62,17 +70,17 @@
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          showToast("Downloading resume...");
+          showToast(tr("toast.resume", "Downloading resume..."));
         }
       },
       {
-        group: "Quick Actions",
-        title: "Copy Email",
+        group: tr("cmd.actionsGroup", "Quick Actions"),
+        title: tr("cmd.copyEmail", "Copy Email"),
         hint: email,
         run: function () {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(email).then(function () {
-              showToast("Email copied: " + email);
+              showToast(tr("toast.emailCopied", "Email copied: ") + email);
             }, function () {
               window.location.href = "mailto:" + email;
             });
@@ -82,22 +90,31 @@
         }
       },
       {
-        group: "Quick Actions",
-        title: "Toggle Theme (Dark / Light)",
-        hint: "Theme",
+        group: tr("cmd.actionsGroup", "Quick Actions"),
+        title: tr("cmd.toggleTheme", "Toggle Theme (Dark / Light)"),
+        hint: tr("cmd.themeHint", "Theme"),
         run: function () {
           var btn = document.getElementById("theme-toggle");
           if (btn) btn.click();
         }
       },
       {
-        group: "Socials",
+        group: tr("cmd.actionsGroup", "Quick Actions"),
+        title: tr("cmd.toggleLang", "Switch Language (EN / ID)"),
+        hint: tr("cmd.langHint", "Language"),
+        run: function () {
+          var btn = document.getElementById("lang-toggle");
+          if (btn) btn.click();
+        }
+      },
+      {
+        group: tr("cmd.socialsGroup", "Socials"),
         title: "GitHub",
         hint: "@AchmadDani",
         run: function () { window.open("https://github.com/AchmadDani", "_blank", "noopener"); }
       },
       {
-        group: "Socials",
+        group: tr("cmd.socialsGroup", "Socials"),
         title: "LinkedIn",
         hint: "achmad-dani-saputra",
         run: function () { window.open("https://www.linkedin.com/in/achmad-dani-saputra/", "_blank", "noopener"); }
@@ -106,8 +123,8 @@
 
     (window.PROJECTS || []).forEach(function (p) {
       items.push({
-        group: "Projects",
-        title: p.title,
+        group: tr("sections.projects", "Projects"),
+        title: pick(p.title),
         hint: (p.tags || []).slice(0, 2).join(", "),
         run: function () { window.location.href = "detail.html?slug=" + encodeURIComponent(p.id); }
       });
@@ -115,8 +132,8 @@
 
     (window.ACHIEVEMENTS || []).forEach(function (a) {
       items.push({
-        group: "Achievements",
-        title: a.title,
+        group: tr("sections.achievements", "Achievements"),
+        title: pick(a.title),
         hint: a.urlLabel || "Details",
         run: function () { window.location.href = "detail.html?slug=" + encodeURIComponent(a.id); }
       });
@@ -138,7 +155,7 @@
           '<circle cx="11" cy="11" r="7"></circle>' +
           '<path d="m21 21-4.3-4.3"></path>' +
         '</svg>' +
-        '<input type="text" class="cmd-input" placeholder="Search projects, achievements, or actions..." autocomplete="off">' +
+        '<input type="text" class="cmd-input" autocomplete="off">' +
         '<kbd class="cmd-kbd">ESC</kbd>' +
       '</div>' +
       '<div class="cmd-list" role="listbox"></div>';
@@ -188,7 +205,7 @@
     if (!filtered.length) {
       var empty = document.createElement("p");
       empty.className = "cmd-empty";
-      empty.textContent = "No matching results.";
+      empty.textContent = tr("cmd.empty", "No matching results.");
       listEl.appendChild(empty);
       return;
     }
@@ -250,6 +267,7 @@
     ensureDialog();
     activeIdx = 0;
     input.value = "";
+    input.placeholder = tr("cmd.placeholder", "Search projects, achievements, or actions...");
     renderList("");
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");

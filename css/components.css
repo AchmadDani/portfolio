@@ -1,24 +1,51 @@
-/* ---------- Intro ---------- */
+/* ---------- Intro & Sampul Animasi (Overlap Profil) ---------- */
 .intro {
-  padding: 36px 0 48px;
+  padding: 16px 0 48px;
+}
+
+.profile-cover-wrap {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--card);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.profile-cover {
+  display: block;
+  width: 100%;
 }
 
 .intro-head {
   display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: -52px;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 2;
 }
 
 .profile-photo {
-  width: 80px;
-  height: 80px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
+  width: 96px;
+  height: 96px;
+  margin-left: 20px;
+  border-radius: 50%;
+  border: 4px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--border);
   object-fit: cover;
   object-position: center top;
   flex-shrink: 0;
   background: var(--card);
+}
+
+.intro-identity {
+  display: flex;
+  flex-direction: column;
 }
 
 .intro h1 {

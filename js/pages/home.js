@@ -19,32 +19,41 @@
     return "detail.html?slug=" + encodeURIComponent(id);
   }
 
+  function pick(val) {
+    return typeof window.pickLang === "function" ? window.pickLang(val) : (val || "");
+  }
+
+  function tr(key, fallback) {
+    return typeof window.t === "function" ? window.t(key) : fallback;
+  }
+
   /* ---------- Kartu proyek ---------- */
-  function renderCards() {
+  function renderCards(skipReveal) {
     if (!grid) return;
+    grid.innerHTML = "";
     projects.forEach(function (p) {
       var href = detailUrl(p.id);
-      var card = el("article", { class: "card reveal" });
+      var card = el("article", { class: skipReveal ? "card reveal is-visible" : "card reveal" });
 
       var thumb = el("div", { class: "card-thumb" });
       var cover = p.images[0];
       thumb.appendChild(el("img", {
         src: cover.src,
-        alt: cover.caption,
+        alt: pick(cover.caption),
         loading: "lazy"
       }));
       card.appendChild(thumb);
 
       var body = el("div", { class: "card-body" });
-      body.appendChild(el("h3", null, p.title));
-      body.appendChild(el("p", { class: "card-desc" }, p.description));
+      body.appendChild(el("h3", null, pick(p.title)));
+      body.appendChild(el("p", { class: "card-desc" }, pick(p.description)));
 
       if (p.tags && p.tags.length && typeof window.renderTechList === "function") {
         body.appendChild(window.renderTechList(p.tags, false));
       }
 
       var actions = el("div", { class: "card-actions" });
-      actions.appendChild(el("a", { class: "card-detail-btn", href: href }, "View details \u2192"));
+      actions.appendChild(el("a", { class: "card-detail-btn", href: href }, tr("card.viewDetails", "View details \u2192")));
 
       if (p.repo) {
         actions.appendChild(el("a", {
@@ -62,28 +71,29 @@
   }
 
   /* ---------- Kartu achievement ---------- */
-  function renderAchievements() {
+  function renderAchievements(skipReveal) {
     if (!achievementGrid) return;
+    achievementGrid.innerHTML = "";
     achievements.forEach(function (a) {
       var href = detailUrl(a.id);
-      var card = el("article", { class: "card reveal" });
+      var card = el("article", { class: skipReveal ? "card reveal is-visible" : "card reveal" });
 
       var thumb = el("div", { class: "card-thumb" });
       var cover = a.images[0];
       thumb.appendChild(el("img", {
         src: cover.src,
-        alt: cover.caption,
+        alt: pick(cover.caption),
         loading: "lazy"
       }));
       card.appendChild(thumb);
 
       var body = el("div", { class: "card-body" });
-      body.appendChild(el("h3", null, a.title));
-      body.appendChild(el("p", { class: "achievement-org" }, a.organizer));
-      body.appendChild(el("p", { class: "card-desc" }, a.description));
+      body.appendChild(el("h3", null, pick(a.title)));
+      body.appendChild(el("p", { class: "achievement-org" }, pick(a.organizer)));
+      body.appendChild(el("p", { class: "card-desc" }, pick(a.description)));
 
       var actions = el("div", { class: "card-actions" });
-      actions.appendChild(el("a", { class: "card-detail-btn", href: href }, "View details \u2192"));
+      actions.appendChild(el("a", { class: "card-detail-btn", href: href }, tr("card.viewDetails", "View details \u2192")));
 
       if (a.url) {
         actions.appendChild(el("a", {
@@ -100,7 +110,15 @@
     });
   }
 
-  renderCards();
-  renderAchievements();
-  if (typeof window.initEffects === "function") window.initEffects();
+  function renderAll(skipReveal) {
+    renderCards(skipReveal);
+    renderAchievements(skipReveal);
+    if (typeof window.initEffects === "function") window.initEffects();
+  }
+
+  document.addEventListener("langchange", function () {
+    renderAll(true);
+  });
+
+  renderAll(false);
 })();

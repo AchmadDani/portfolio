@@ -30,10 +30,11 @@
   <header class="site-header">
     <div class="container header-row">
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#top" class="is-active">Home</a>
-        <a href="#projects">Projects</a>
-        <a href="#achievements">Achievements</a>
+        <a href="#top" class="is-active" data-i18n="nav.home">Home</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#achievements" data-i18n="nav.achievements">Achievements</a>
         <div class="nav-actions">
+          <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
           <button id="cmd-trigger" class="cmd-trigger" type="button" aria-label="Open command palette"
             title="Quick search (Ctrl+K)">
             <kbd>Ctrl K</kbd>
@@ -63,24 +64,27 @@
 
   <main id="top" class="container">
     <section class="intro">
+      <div class="profile-cover-wrap" title="Click to jump!">
+        <canvas id="profile-cover" class="profile-cover" aria-hidden="true"></canvas>
+      </div>
+
       <div class="intro-head">
-        <img class="profile-photo" src="assets/img/profile.jpg" alt="Foto profil Achmad Dani Saputra" width="80"
-          height="80">
-        <div>
+        <img class="profile-photo" src="assets/img/profile.jpg" alt="Achmad Dani Saputra" width="96" height="96">
+        <div class="intro-identity">
           <h1>Achmad Dani Saputra.</h1>
-          <p class="role">Software Developer</p>
+          <p class="role" data-i18n="intro.role">Software Developer</p>
           <span class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            Available for opportunities &middot; Bandung
+            <span data-i18n="intro.status">Available for opportunities &middot; Bandung</span>
           </span>
         </div>
       </div>
 
-      <p class="bio">
-        Mahasiswa tingkat akhir Teknik Informatika yang memiliki ketertarikan pada pengembangan perangkat lunak,
-        khususnya backend dan full-stack web. Berpengalaman menggunakan Java Spring Boot, React, dan REST API melalui
-        proyek serta magang, mulai dari perancangan, implementasi, hingga integrasi sistem. Berkomitmen untuk terus
-        belajar dan membangun solusi perangkat lunak yang bermanfaat bagi pengguna.
+      <p class="bio" data-i18n="intro.bio">
+        Final-year Informatics student passionate about software engineering, particularly backend and full-stack web
+        development. Experienced with Java Spring Boot, React, and REST APIs through projects and internships, covering
+        system design, implementation, and integration. Committed to continuous learning and building practical
+        software solutions.
       </p>
 
       <div id="contact" class="intro-contact">
@@ -91,7 +95,7 @@
               <rect x="2" y="4" width="20" height="16" rx="2"></rect>
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
             </svg>
-            <span>Get in touch</span>
+            <span data-i18n="contact.email">Get in touch</span>
           </a>
           <a class="contact-btn" href="assets/docs/Achmad%20Dani%20Saputra_CV.pdf"
             download="Achmad Dani Saputra_CV.pdf">
@@ -101,12 +105,12 @@
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
-            <span>Resume</span>
+            <span data-i18n="contact.resume">Resume</span>
           </a>
         </div>
 
         <div class="socials">
-          <p class="socials-label">Socials</p>
+          <p class="socials-label" data-i18n="contact.socials">Socials</p>
           <div class="socials-list">
             <a class="social-btn" href="https://github.com/AchmadDani" target="_blank" rel="noopener">
               <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -131,27 +135,29 @@
     </section>
 
     <section id="projects" class="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
+      <h2 id="projects-title" data-i18n="sections.projects">Projects</h2>
       <div id="project-grid" class="grid"></div>
     </section>
 
     <section id="achievements" class="achievements" aria-labelledby="achievements-title">
-      <h2 id="achievements-title">Achievements</h2>
+      <h2 id="achievements-title" data-i18n="sections.achievements">Achievements</h2>
       <div id="achievement-grid" class="grid"></div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p class="muted contact-location">Bandung, Jawa Barat, Indonesia</p>
+      <p class="muted contact-location" data-i18n="footer.location">Bandung, West Java, Indonesia</p>
     </div>
   </footer>
 
   <script src="js/data/projects.js"></script>
   <script src="js/data/achievements.js"></script>
+  <script src="js/components/i18n.js"></script>
   <script src="js/components/theme.js"></script>
   <script src="js/components/tech-icons.js"></script>
   <script src="js/components/ambient.js"></script>
+  <script src="js/components/cover.js"></script>
   <script src="js/components/effects.js"></script>
   <script src="js/components/command-palette.js"></script>
   <script src="js/pages/home.js"></script>

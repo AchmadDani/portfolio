@@ -1,4 +1,4 @@
-// Partikel mikro emerald yang melayang tenang di latar belakang.
+// Partikel butiran putih halus yang melayang tenang di latar belakang, selaras dengan sampul.
 (function () {
   "use strict";
 
@@ -11,7 +11,7 @@
   var width = 0;
   var height = 0;
   var dpr = 1;
-  var fireflies = [];
+  var motes = [];
 
   function isLight() {
     return document.documentElement.dataset.theme === "light";
@@ -27,14 +27,14 @@
     canvas.style.width = width + "px";
     canvas.style.height = height + "px";
 
-    var count = Math.min(22, Math.max(10, Math.floor((width * height) / 65000)));
-    fireflies = [];
+    var count = Math.min(24, Math.max(12, Math.floor((width * height) / 62000)));
+    motes = [];
     for (var i = 0; i < count; i++) {
-      fireflies.push({
+      motes.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 10,
-        vy: -4 - Math.random() * 8,
+        vx: (Math.random() - 0.5) * 9,
+        vy: -3 - Math.random() * 7,
         r: 1.0 + Math.random() * 1.1,
         phase: Math.random() * Math.PI * 2,
         speed: 0.7 + Math.random() * 1.1
@@ -54,27 +54,27 @@
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, width, height);
 
-    for (var i = 0; i < fireflies.length; i++) {
-      var f = fireflies[i];
+    for (var i = 0; i < motes.length; i++) {
+      var m = motes[i];
       if (!reduceMotion) {
-        f.x += (f.vx + Math.sin(sec * 0.6 + f.phase) * 5) * dt;
-        f.y += f.vy * dt;
-        if (f.y < -12) {
-          f.y = height + 12;
-          f.x = Math.random() * width;
+        m.x += (m.vx + Math.sin(sec * 0.6 + m.phase) * 5) * dt;
+        m.y += m.vy * dt;
+        if (m.y < -12) {
+          m.y = height + 12;
+          m.x = Math.random() * width;
         }
-        if (f.x < -12) f.x = width + 12;
-        if (f.x > width + 12) f.x = -12;
+        if (m.x < -12) m.x = width + 12;
+        if (m.x > width + 12) m.x = -12;
       }
 
-      var pulse = reduceMotion ? 0.6 : (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(sec * f.speed + f.phase)));
-      var alpha = pulse * (light ? 0.24 : 0.36);
+      var pulse = reduceMotion ? 0.6 : (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(sec * m.speed + m.phase)));
+      var alpha = pulse * (light ? 0.22 : 0.34);
 
       ctx.fillStyle = light
-        ? "rgba(5, 150, 105, " + alpha.toFixed(3) + ")"
-        : "rgba(52, 211, 153, " + alpha.toFixed(3) + ")";
+        ? "rgba(100, 116, 139, " + alpha.toFixed(3) + ")"
+        : "rgba(230, 237, 243, " + alpha.toFixed(3) + ")";
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
       ctx.fill();
     }
 

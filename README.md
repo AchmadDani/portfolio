@@ -25,9 +25,11 @@ portfolio/
     │   ├── projects.js         # Data proyek (window.PROJECTS)
     │   └── achievements.js     # Data pencapaian (window.ACHIEVEMENTS)
     ├── components/
+    │   ├── i18n.js             # Switch bahasa ganda (EN / ID)
     │   ├── theme.js            # Toggle tema dark/light bersama
     │   ├── tech-icons.js       # Mapping logo tech stack (fallback ke teks)
-    │   ├── ambient.js          # Partikel latar belakang emerald halus
+    │   ├── ambient.js          # Partikel butiran putih halus di latar belakang
+    │   ├── cover.js            # Sampul animasi pixel-art snowboarder di atas profil
     │   ├── effects.js          # Spotlight card, scroll-reveal, scroll-spy navbar
     │   └── command-palette.js  # Command palette cepat (Ctrl+K / Cmd+K)
     └── pages/

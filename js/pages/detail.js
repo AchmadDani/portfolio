@@ -4,6 +4,14 @@
   var projects = window.PROJECTS || [];
   var achievements = window.ACHIEVEMENTS || [];
 
+  function pick(val) {
+    return typeof window.pickLang === "function" ? window.pickLang(val) : (val || "");
+  }
+
+  function tr(key, fallback) {
+    return typeof window.t === "function" ? window.t(key) : fallback;
+  }
+
   /* ---------- Cari item berdasarkan slug ---------- */
   var params = new URLSearchParams(window.location.search);
   var slug = params.get("slug");
@@ -37,27 +45,16 @@
   }
 
   articleEl.hidden = false;
-  document.title = found.title + " | Achmad Dani Saputra";
 
   var backLink = document.getElementById("back-link");
   backLink.href = kind === "achievement" ? "index.html#achievements" : "index.html#projects";
 
-  document.getElementById("detail-badge").textContent = kind === "achievement" ? "Achievement" : "Project";
-  document.getElementById("detail-title").textContent = found.title;
-
+  var badgeEl = document.getElementById("detail-badge");
+  var titleEl = document.getElementById("detail-title");
   var orgEl = document.getElementById("detail-organizer");
-  if (found.organizer) {
-    orgEl.textContent = found.organizer;
-    orgEl.hidden = false;
-  }
-
-  document.getElementById("detail-desc").textContent = found.description;
-
+  var descEl = document.getElementById("detail-desc");
   var highlightEl = document.getElementById("detail-highlight");
-  if (found.highlight) {
-    highlightEl.textContent = found.highlight;
-    highlightEl.hidden = false;
-  }
+  var linksEl = document.getElementById("detail-links");
 
   if (found.tags && found.tags.length && typeof window.renderTechList === "function") {
     var techWrap = document.getElementById("detail-tech-wrap");
@@ -66,22 +63,7 @@
     techWrap.hidden = false;
   }
 
-  var linksEl = document.getElementById("detail-links");
-  var linkHref = found.repo || found.url;
-  var linkText = found.repo ? "View GitHub Repository \u2197" : ((found.urlLabel || "Visit Website") + " \u2197");
-
-  if (linkHref) {
-    var a = document.createElement("a");
-    a.className = "contact-btn";
-    a.href = linkHref;
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.textContent = linkText;
-    linksEl.appendChild(a);
-    linksEl.hidden = false;
-  }
-
-  /* ---------- Slider galeri ---------- */
+  /* ---------- Galeri foto (navigasi tombol & daftar thumbnail) ---------- */
   var images = found.images || [];
   var imgEl = document.getElementById("slider-img");
   var capEl = document.getElementById("slider-caption");
@@ -97,9 +79,10 @@
     if (!images.length) return;
     currentIndex = (idx + images.length) % images.length;
     var slide = images[currentIndex];
+    var capText = pick(slide.caption);
     imgEl.src = slide.src;
-    imgEl.alt = slide.caption || found.title;
-    capEl.textContent = slide.caption || "";
+    imgEl.alt = capText || pick(found.title);
+    capEl.textContent = capText;
     countEl.textContent = (currentIndex + 1) + " / " + images.length;
 
     thumbBtns.forEach(function (btn, bi) {
@@ -107,6 +90,48 @@
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", active ? "true" : "false");
     });
+  }
+
+  function renderTexts() {
+    var titleText = pick(found.title);
+    document.title = titleText + " | Achmad Dani Saputra";
+    badgeEl.textContent = kind === "achievement"
+      ? tr("detail.badgeAchievement", "Achievement")
+      : tr("detail.badgeProject", "Project");
+    titleEl.textContent = titleText;
+
+    var orgText = pick(found.organizer);
+    if (orgText) {
+      orgEl.textContent = orgText;
+      orgEl.hidden = false;
+    }
+
+    descEl.textContent = pick(found.description);
+
+    var hiText = pick(found.highlight);
+    if (hiText) {
+      highlightEl.textContent = hiText;
+      highlightEl.hidden = false;
+    }
+
+    linksEl.innerHTML = "";
+    var linkHref = found.repo || found.url;
+    var linkText = found.repo
+      ? tr("detail.repo", "View GitHub Repository \u2197")
+      : ((found.urlLabel || tr("detail.websiteFallback", "Visit Website")) + " \u2197");
+
+    if (linkHref) {
+      var a = document.createElement("a");
+      a.className = "contact-btn";
+      a.href = linkHref;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = linkText;
+      linksEl.appendChild(a);
+      linksEl.hidden = false;
+    }
+
+    renderSlide(currentIndex);
   }
 
   if (images.length < 2) {
@@ -119,7 +144,7 @@
       btn.type = "button";
       btn.className = "slider-thumb";
       btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-label", "Gambar " + (idx + 1) + ": " + (img.caption || found.title));
+      btn.setAttribute("aria-label", "Image " + (idx + 1));
       var thumbImg = document.createElement("img");
       thumbImg.src = img.src;
       thumbImg.alt = "";
@@ -140,5 +165,7 @@
     if (e.key === "ArrowRight") renderSlide(currentIndex + 1);
   });
 
-  renderSlide(0);
+  document.addEventListener("langchange", renderTexts);
+
+  renderTexts();
 })();

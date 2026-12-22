@@ -9,8 +9,14 @@
     return document.documentElement.dataset.theme === "light" ? "light" : "dark";
   }
 
+  function tr(key, fallback) {
+    return typeof window.t === "function" ? window.t(key) : fallback;
+  }
+
   function syncThemeLabel() {
-    var label = currentTheme() === "dark" ? "Switch to light theme" : "Switch to dark theme";
+    var label = currentTheme() === "dark"
+      ? tr("theme.toLight", "Switch to light theme")
+      : tr("theme.toDark", "Switch to dark theme");
     themeBtn.setAttribute("aria-label", label);
     themeBtn.setAttribute("title", label);
   }
@@ -22,5 +28,6 @@
     syncThemeLabel();
   });
 
+  document.addEventListener("langchange", syncThemeLabel);
   syncThemeLabel();
 })();
