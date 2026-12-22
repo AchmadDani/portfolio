@@ -8,6 +8,8 @@ Website portofolio statis (HTML, CSS, JavaScript tanpa build tools) yang siap di
 portfolio/
 ├── index.html                  # Halaman utama (intro, proyek, achievement)
 ├── detail.html                 # Halaman detail per slug + slider galeri
+├── slk/
+│   └── index.html              # Generator Surat Lamaran Kerja & Cover Letter (PDF / DOC / Copy)
 ├── assets/
 │   ├── docs/
 │   │   └── Achmad Dani Saputra_CV.pdf

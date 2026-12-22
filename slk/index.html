@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Letter Generator | Achmad Dani Saputra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/slk.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="site-header no-print">
+    <div class="slk-shell header-row header-row--between">
+      <div class="slk-header-left">
+        <a class="back-nav-link" href="../index.html">&larr; Portfolio</a>
+        <span class="slk-divider" aria-hidden="true">/</span>
+        <span class="slk-route-label">Letter Generator</span>
+      </div>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="slk-shell slk-layout">
+    <!-- Panel Form -->
+    <aside class="slk-panel no-print" aria-label="Pengaturan surat lamaran">
+      <div class="slk-panel-head">
+        <h1>Letter Generator</h1>
+        <p class="muted">Ubah tanggal, perusahaan, dan posisi lalu cetak ke PDF A4 atau salin teksnya.</p>
+      </div>
+
+      <div class="template-tabs" role="tablist" aria-label="Pilih template surat">
+        <button type="button" class="template-tab is-active" data-template="slk" role="tab" aria-selected="true">
+          SLK Formal
+          <span>Dengan biodata</span>
+        </button>
+        <button type="button" class="template-tab" data-template="cover" role="tab" aria-selected="false">
+          Cover Letter
+          <span>Naratif &amp; proyek</span>
+        </button>
+      </div>
+
+      <form id="slk-form" class="slk-form" autocomplete="off">
+        <div class="field-row">
+          <label class="field">
+            <span>Kota</span>
+            <input type="text" id="f-city" value="Bandung">
+          </label>
+          <label class="field">
+            <span>Tanggal</span>
+            <input type="date" id="f-date">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Nama Perusahaan Tujuan</span>
+          <input type="text" id="f-company" placeholder="contoh: PT Kinarya Alihdaya Mandiri">
+        </label>
+
+        <label class="field">
+          <span>Posisi yang Dilamar</span>
+          <input type="text" id="f-position" placeholder="contoh: Web Developer">
+        </label>
+
+        <label class="field">
+          <span>Perihal <small class="muted">(opsional, otomatis ikut posisi)</small></span>
+          <input type="text" id="f-subject" placeholder="contoh: Lamaran kerja Web Developer / Programmer">
+        </label>
+
+        <label class="field">
+          <span>Ditujukan Kepada</span>
+          <input type="text" id="f-recipient" value="Yth. Tim Rekrutmen">
+        </label>
+
+        <!-- Field khusus Template Cover Letter -->
+        <div id="cover-only-fields" class="cover-only-fields" hidden>
+          <label class="field">
+            <span>Bidang Industri <small class="muted">(opsional)</small></span>
+            <input type="text" id="f-industry" placeholder="contoh: industri asuransi jiwa (kosongkan jika tidak perlu)">
+          </label>
+          <label class="field">
+            <span>Teknologi Tambahan Siap Dipelajari <small class="muted">(opsional)</small></span>
+            <input type="text" id="f-learn" placeholder="contoh: MS SQL Server (kosongkan jika tidak perlu)">
+          </label>
+        </div>
+
+        <label class="field-check">
+          <input type="checkbox" id="f-signature" checked>
+          <span>Sertakan gambar tanda tangan</span>
+        </label>
+
+        <details class="slk-accordion">
+          <summary>Sesuaikan Biodata &amp; Isi Paragraf</summary>
+          <div class="accordion-body">
+            <div id="biodata-fields" class="biodata-fields">
+              <label class="field">
+                <span>Nama Lengkap</span>
+                <input type="text" id="b-name" value="Achmad Dani Saputra">
+              </label>
+              <label class="field">
+                <span>Tempat, Tanggal Lahir</span>
+                <input type="text" id="b-birth" value="Waringinsari Timur, 01 Maret 2005">
+              </label>
+              <label class="field">
+                <span>Alamat</span>
+                <input type="text" id="b-address" value="Jl. Sukabirus No. 90, Citeureup, Bojongsoang, Kab. Bandung">
+              </label>
+              <label class="field">
+                <span>Pendidikan Terakhir</span>
+                <input type="text" id="b-education" value="D3 Rekayasa Perangkat Lunak Aplikasi">
+              </label>
+              <label class="field">
+                <span>Institusi</span>
+                <input type="text" id="b-institution" value="Telkom University">
+              </label>
+              <div class="field-row">
+                <label class="field">
+                  <span>No. Telepon / WA</span>
+                  <input type="text" id="b-phone" value="082269126610">
+                </label>
+                <label class="field">
+                  <span>Email</span>
+                  <input type="text" id="b-email" value="achmaddani912@gmail.com">
+                </label>
+              </div>
+            </div>
+
+            <div id="paragraph-fields" class="paragraph-fields"></div>
+
+            <button type="button" id="btn-reset-body" class="slk-btn-ghost">Reset paragraf ke default</button>
+          </div>
+        </details>
+
+        <div class="slk-actions">
+          <button type="button" id="btn-print" class="slk-btn slk-btn-primary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download PDF</span>
+          </button>
+          <button type="button" id="btn-doc" class="slk-btn">
+            <span>Download .DOC</span>
+          </button>
+          <button type="button" id="btn-copy" class="slk-btn">
+            <span>Copy Teks</span>
+          </button>
+        </div>
+
+        <p class="slk-tip muted">
+          Tip PDF: Di jendela Print pilih <strong>Save as PDF</strong>, ukuran kertas <strong>A4</strong>, dan matikan opsi <em>Headers and footers</em> agar hasil bersih 1 halaman.
+        </p>
+      </form>
+    </aside>
+
+    <!-- Panel Live Preview A4 -->
+    <section class="slk-preview-wrap" aria-label="Pratinjau surat A4">
+      <div class="slk-preview-bar no-print">
+        <span id="preview-filename" class="slk-filename"></span>
+        <span class="muted">Pratinjau A4</span>
+      </div>
+      <article id="letter-paper" class="letter-paper" aria-live="polite"></article>
+    </section>
+  </main>
+
+  <script src="../js/components/theme.js"></script>
+  <script src="../js/pages/slk.js"></script>
+</body>
+</html>
