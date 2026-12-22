@@ -93,6 +93,54 @@ window.PROJECTS = [
     ]
   },
   {
+    id: "moneytracker",
+    title: "MoneyTracker",
+    badge: {
+      img: "assets/img/sinta-s5.png",
+      alt: "SINTA 5",
+      url: "https://doi.org/10.22441/fifo.2023.v15i2.010",
+      title: { en: "Published in SINTA 5 Journal", id: "Terbit di Jurnal SINTA 5" }
+    },
+    description: {
+      en: "A web-based personal finance tracker for recording daily income and expenses with full CRUD functionality.",
+      id: "Aplikasi manajemen keuangan pribadi berbasis web untuk mencatat pemasukan dan pengeluaran harian dengan fitur CRUD."
+    },
+    highlight: {
+      en: "Published in a SINTA 5 accredited journal (FIFO, Vol. 15 No. 2, 2023).",
+      id: "Dipublikasikan pada jurnal terakreditasi SINTA 5 (FIFO, Vol. 15 No. 2, 2023)."
+    },
+    tags: ["PHP Native", "JavaScript", "MySQL", "HTML", "CSS"],
+    repo: "https://github.com/AchmadDani/MoneyTracker",
+    links: [
+      {
+        label: { en: "Read Journal (SINTA 5)", id: "Baca Jurnal (SINTA 5)" },
+        url: "https://doi.org/10.22441/fifo.2023.v15i2.010"
+      }
+    ],
+    images: [
+      {
+        src: "assets/img/projects/moneytracker-01.webp",
+        caption: { en: "Hero page", id: "Halaman utama" }
+      },
+      {
+        src: "assets/img/projects/moneytracker-02.webp",
+        caption: { en: "Dashboard", id: "Dashboard" }
+      },
+      {
+        src: "assets/img/projects/moneytracker-03.webp",
+        caption: { en: "Record expense", id: "Catat pengeluaran" }
+      },
+      {
+        src: "assets/img/projects/moneytracker-04.webp",
+        caption: { en: "Record income", id: "Catat pemasukan" }
+      },
+      {
+        src: "assets/img/projects/moneytracker-05.webp",
+        caption: { en: "Transaction history", id: "Riwayat pencatatan" }
+      }
+    ]
+  },
+  {
     id: "clicksnap",
     title: "ClickSnap",
     description: {
@@ -167,48 +215,6 @@ window.PROJECTS = [
       {
         src: "assets/img/projects/sahabat-tani-08.webp",
         caption: { en: "Planting history", id: "Riwayat tanam" }
-      }
-    ]
-  },
-  {
-    id: "moneytracker",
-    title: "MoneyTracker",
-    description: {
-      en: "A web-based personal finance tracker for recording daily income and expenses with full CRUD functionality.",
-      id: "Aplikasi manajemen keuangan pribadi berbasis web untuk mencatat pemasukan dan pengeluaran harian dengan fitur CRUD."
-    },
-    highlight: {
-      en: "Published in a SINTA 5 accredited journal (FIFO, Vol. 15 No. 2, 2023).",
-      id: "Dipublikasikan pada jurnal terakreditasi SINTA 5 (FIFO, Vol. 15 No. 2, 2023)."
-    },
-    tags: ["PHP Native", "JavaScript", "MySQL", "HTML", "CSS"],
-    repo: "https://github.com/AchmadDani/MoneyTracker",
-    links: [
-      {
-        label: { en: "Read Journal (SINTA 5)", id: "Baca Jurnal (SINTA 5)" },
-        url: "https://doi.org/10.22441/fifo.2023.v15i2.010"
-      }
-    ],
-    images: [
-      {
-        src: "assets/img/projects/moneytracker-01.webp",
-        caption: { en: "Hero page", id: "Halaman utama" }
-      },
-      {
-        src: "assets/img/projects/moneytracker-02.webp",
-        caption: { en: "Dashboard", id: "Dashboard" }
-      },
-      {
-        src: "assets/img/projects/moneytracker-03.webp",
-        caption: { en: "Record expense", id: "Catat pengeluaran" }
-      },
-      {
-        src: "assets/img/projects/moneytracker-04.webp",
-        caption: { en: "Record income", id: "Catat pemasukan" }
-      },
-      {
-        src: "assets/img/projects/moneytracker-05.webp",
-        caption: { en: "Transaction history", id: "Riwayat pencatatan" }
       }
     ]
   }

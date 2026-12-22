@@ -293,6 +293,14 @@
   min-width: 0;
 }
 
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
 .card h3 {
   margin: 0;
   font-family: var(--font-heading);
@@ -301,6 +309,53 @@
   letter-spacing: -0.015em;
   line-height: 1.35;
   overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.card-badge-img {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  opacity: 0.92;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.card-badge-img img {
+  display: block;
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+}
+
+a.card-badge-img:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.card-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--muted);
+  background: var(--tag-bg);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+a.card-badge:hover {
+  color: var(--text);
+  border-color: var(--muted);
+  text-decoration: none;
 }
 
 .card p {

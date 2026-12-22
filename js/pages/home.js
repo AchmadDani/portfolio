@@ -45,7 +45,49 @@
       card.appendChild(thumb);
 
       var body = el("div", { class: "card-body" });
-      body.appendChild(el("h3", null, pick(p.title)));
+      var titleRow = el("div", { class: "card-title-row" });
+      titleRow.appendChild(el("h3", null, pick(p.title)));
+      if (p.badge && p.badge.img) {
+        var imgTip = pick(p.badge.title) || p.badge.alt || "";
+        var badgeImg = el("img", {
+          src: p.badge.img,
+          alt: p.badge.alt || imgTip,
+          loading: "lazy"
+        });
+        if (p.badge.url) {
+          var badgeLink = el("a", {
+            class: "card-badge-img",
+            href: p.badge.url,
+            target: "_blank",
+            rel: "noopener",
+            title: imgTip
+          });
+          badgeLink.appendChild(badgeImg);
+          titleRow.appendChild(badgeLink);
+        } else {
+          var badgeSpan = el("span", { class: "card-badge-img", title: imgTip });
+          badgeSpan.appendChild(badgeImg);
+          titleRow.appendChild(badgeSpan);
+        }
+      } else if (p.badge && p.badge.text) {
+        var badgeText = pick(p.badge.text);
+        var badgeTip = pick(p.badge.title) || badgeText;
+        if (p.badge.url) {
+          titleRow.appendChild(el("a", {
+            class: "card-badge",
+            href: p.badge.url,
+            target: "_blank",
+            rel: "noopener",
+            title: badgeTip
+          }, badgeText + " \u2197"));
+        } else {
+          titleRow.appendChild(el("span", {
+            class: "card-badge",
+            title: badgeTip
+          }, badgeText));
+        }
+      }
+      body.appendChild(titleRow);
       body.appendChild(el("p", { class: "card-desc" }, pick(p.description)));
 
       if (p.tags && p.tags.length && typeof window.renderTechList === "function") {

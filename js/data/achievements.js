@@ -13,13 +13,21 @@ window.ACHIEVEMENTS = [
     },
     url: "https://www.icdsg.org/",
     urlLabel: "icdsg.org",
+    links: [
+      {
+        label: { en: "Instagram (@fif.telkomuniversity)", id: "Instagram (@fif.telkomuniversity)" },
+        url: "https://www.instagram.com/p/Dgb7xMyk3ac/"
+      }
+    ],
     images: [
       {
         src: "assets/img/achievements/achievement-icdsg-02.jpg",
         caption: {
           en: "Best Paper recognition from School of Computing, Telkom University",
           id: "Apresiasi Best Paper dari Fakultas Informatika Telkom University"
-        }
+        },
+        sourceUrl: "https://www.instagram.com/p/Dgb7xMyk3ac/",
+        sourceLabel: "@fif.telkomuniversity"
       },
       {
         src: "assets/img/achievements/achievement-icdsg-01.jpg",

@@ -83,6 +83,15 @@
     imgEl.src = slide.src;
     imgEl.alt = capText || pick(found.title);
     capEl.textContent = capText;
+    if (slide.sourceUrl) {
+      capEl.appendChild(document.createTextNode(" \u00b7 "));
+      var srcLink = document.createElement("a");
+      srcLink.href = slide.sourceUrl;
+      srcLink.target = "_blank";
+      srcLink.rel = "noopener";
+      srcLink.textContent = (slide.sourceLabel || "Source") + " \u2197";
+      capEl.appendChild(srcLink);
+    }
     countEl.textContent = (currentIndex + 1) + " / " + images.length;
 
     thumbBtns.forEach(function (btn, bi) {

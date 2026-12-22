@@ -52,72 +52,78 @@
     <!-- Panel Form -->
     <aside class="slk-panel no-print" aria-label="Pengaturan surat lamaran">
       <div class="slk-panel-head">
-        <h1>Letter Generator</h1>
-        <p class="muted">Ubah tanggal, perusahaan, dan posisi lalu cetak ke PDF A4 atau salin teksnya.</p>
+        <div class="slk-head-row">
+          <h1>Letter Generator</h1>
+          <div class="slk-lang-switch" role="group" aria-label="Pilih bahasa surat">
+            <button type="button" class="slk-lang-btn is-active" data-lang="id">ID</button>
+            <button type="button" class="slk-lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+        <p id="slk-subtitle" class="muted">Ubah tanggal, perusahaan, dan posisi lalu cetak ke PDF A4 atau salin teksnya.</p>
       </div>
 
       <div class="template-tabs" role="tablist" aria-label="Pilih template surat">
         <button type="button" class="template-tab is-active" data-template="slk" role="tab" aria-selected="true">
-          SLK Formal
-          <span>Dengan biodata</span>
+          <strong id="tab-slk-title">SLK Formal</strong>
+          <span id="tab-slk-sub">Dengan biodata</span>
         </button>
         <button type="button" class="template-tab" data-template="cover" role="tab" aria-selected="false">
-          Cover Letter
-          <span>Naratif &amp; proyek</span>
+          <strong id="tab-cover-title">Cover Letter</strong>
+          <span id="tab-cover-sub">Naratif &amp; proyek</span>
         </button>
       </div>
 
       <form id="slk-form" class="slk-form" autocomplete="off">
         <div class="field-row">
           <label class="field">
-            <span>Kota</span>
+            <span id="lbl-city">Kota</span>
             <input type="text" id="f-city" value="Bandung">
           </label>
           <label class="field">
-            <span>Tanggal</span>
+            <span id="lbl-date">Tanggal</span>
             <input type="date" id="f-date">
           </label>
         </div>
 
         <label class="field">
-          <span>Nama Perusahaan Tujuan</span>
+          <span id="lbl-company">Nama Perusahaan Tujuan</span>
           <input type="text" id="f-company" placeholder="contoh: PT Kinarya Alihdaya Mandiri">
         </label>
 
         <label class="field">
-          <span>Posisi yang Dilamar</span>
+          <span id="lbl-position">Posisi yang Dilamar</span>
           <input type="text" id="f-position" placeholder="contoh: Web Developer">
         </label>
 
         <label class="field">
-          <span>Perihal <small class="muted">(opsional, otomatis ikut posisi)</small></span>
+          <span><span id="lbl-subject">Perihal</span> <small id="lbl-subject-hint" class="muted">(opsional, otomatis ikut posisi)</small></span>
           <input type="text" id="f-subject" placeholder="contoh: Lamaran kerja Web Developer / Programmer">
         </label>
 
         <label class="field">
-          <span>Ditujukan Kepada</span>
+          <span id="lbl-recipient">Ditujukan Kepada</span>
           <input type="text" id="f-recipient" value="Yth. Tim Rekrutmen">
         </label>
 
         <!-- Field khusus Template Cover Letter -->
         <div id="cover-only-fields" class="cover-only-fields" hidden>
           <label class="field">
-            <span>Bidang Industri <small class="muted">(opsional)</small></span>
+            <span><span id="lbl-industry">Bidang Industri</span> <small id="lbl-industry-hint" class="muted">(opsional)</small></span>
             <input type="text" id="f-industry" placeholder="contoh: industri asuransi jiwa (kosongkan jika tidak perlu)">
           </label>
           <label class="field">
-            <span>Teknologi Tambahan Siap Dipelajari <small class="muted">(opsional)</small></span>
+            <span><span id="lbl-learn">Teknologi Tambahan Siap Dipelajari</span> <small id="lbl-learn-hint" class="muted">(opsional)</small></span>
             <input type="text" id="f-learn" placeholder="contoh: MS SQL Server (kosongkan jika tidak perlu)">
           </label>
         </div>
 
         <label class="field-check">
           <input type="checkbox" id="f-signature" checked>
-          <span>Sertakan gambar tanda tangan</span>
+          <span id="lbl-signature">Sertakan gambar tanda tangan</span>
         </label>
 
         <details class="slk-accordion">
-          <summary>Sesuaikan Biodata &amp; Isi Paragraf</summary>
+          <summary id="lbl-accordion">Sesuaikan Biodata &amp; Isi Paragraf</summary>
           <div class="accordion-body">
             <div id="biodata-fields" class="biodata-fields">
               <label class="field">
@@ -171,11 +177,11 @@
             <span>Download .DOC</span>
           </button>
           <button type="button" id="btn-copy" class="slk-btn">
-            <span>Copy Teks</span>
+            <span id="lbl-copy">Copy Teks</span>
           </button>
         </div>
 
-        <p class="slk-tip muted">
+        <p id="slk-tip" class="slk-tip muted">
           Tip PDF: Di jendela Print pilih <strong>Save as PDF</strong>, ukuran kertas <strong>A4</strong>, dan matikan opsi <em>Headers and footers</em> agar hasil bersih 1 halaman.
         </p>
       </form>
@@ -185,7 +191,7 @@
     <section class="slk-preview-wrap" aria-label="Pratinjau surat A4">
       <div class="slk-preview-bar no-print">
         <span id="preview-filename" class="slk-filename"></span>
-        <span class="muted">Pratinjau A4</span>
+        <span id="lbl-preview" class="muted">Pratinjau A4</span>
       </div>
       <article id="letter-paper" class="letter-paper" aria-live="polite"></article>
     </section>
