@@ -55,7 +55,7 @@ a:hover { text-decoration: underline; }
   width: 100%;
   max-width: 740px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding-inline: 24px;
 }
 
 .muted { color: var(--muted); }

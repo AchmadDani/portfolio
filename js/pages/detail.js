@@ -115,19 +115,40 @@
     }
 
     linksEl.innerHTML = "";
-    var linkHref = found.repo || found.url;
-    var linkText = found.repo
-      ? tr("detail.repo", "View GitHub Repository \u2197")
-      : ((found.urlLabel || tr("detail.websiteFallback", "Visit Website")) + " \u2197");
+    var actionLinks = [];
 
-    if (linkHref) {
-      var a = document.createElement("a");
-      a.className = "contact-btn";
-      a.href = linkHref;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = linkText;
-      linksEl.appendChild(a);
+    if (found.repo) {
+      actionLinks.push({
+        label: tr("detail.repo", "View GitHub Repository \u2197"),
+        url: found.repo
+      });
+    } else if (found.url) {
+      actionLinks.push({
+        label: (found.urlLabel || tr("detail.websiteFallback", "Visit Website")) + " \u2197",
+        url: found.url
+      });
+    }
+
+    if (Array.isArray(found.links)) {
+      found.links.forEach(function (lnk) {
+        if (!lnk || !lnk.url) return;
+        actionLinks.push({
+          label: pick(lnk.label) + " \u2197",
+          url: lnk.url
+        });
+      });
+    }
+
+    if (actionLinks.length) {
+      actionLinks.forEach(function (item) {
+        var a = document.createElement("a");
+        a.className = "contact-btn";
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = item.label;
+        linksEl.appendChild(a);
+      });
       linksEl.hidden = false;
     }
 

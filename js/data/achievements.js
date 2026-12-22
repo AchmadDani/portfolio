@@ -46,6 +46,12 @@ window.ACHIEVEMENTS = [
     },
     url: "https://innovillage.id/",
     urlLabel: "innovillage.id",
+    links: [
+      {
+        label: { en: "Instagram (@telkomuniversity)", id: "Instagram (@telkomuniversity)" },
+        url: "https://www.instagram.com/p/Daw4DK8oM0c/?img_index=1"
+      }
+    ],
     images: [
       {
         src: "assets/img/achievements/achievement-innovillage-02.jpeg",

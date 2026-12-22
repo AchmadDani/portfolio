@@ -1,5 +1,8 @@
 /* ---------- Halaman Detail & Slider ---------- */
-.detail-main { padding: 28px 0 64px; }
+.detail-main {
+  padding-top: 28px;
+  padding-bottom: 64px;
+}
 
 .detail-head { margin-bottom: 24px; }
 

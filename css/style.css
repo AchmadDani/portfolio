@@ -6,7 +6,7 @@
 /* ---------- Responsif ---------- */
 @media (max-width: 640px) {
   .container {
-    padding: 0 18px;
+    padding-inline: 18px;
   }
 
   .site-header {
@@ -81,7 +81,8 @@
   }
 
   .detail-main {
-    padding: 18px 0 48px;
+    padding-top: 18px;
+    padding-bottom: 56px;
   }
 
   .detail-head {
@@ -140,7 +141,7 @@
 
 @media (max-width: 420px) {
   .container {
-    padding: 0 14px;
+    padding-inline: 14px;
   }
 
   .site-nav {

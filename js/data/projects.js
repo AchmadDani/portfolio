@@ -34,6 +34,12 @@ window.PROJECTS = [
     },
     tags: ["Next.js", "React", "TypeScript", "MQTT", "PostgreSQL", "Prisma", "IoT"],
     repo: "https://github.com/AchmadDani/smartmocaf-app",
+    links: [
+      {
+        label: { en: "Instagram (@telkomuniversity)", id: "Instagram (@telkomuniversity)" },
+        url: "https://www.instagram.com/p/Daw4DK8oM0c/?img_index=1"
+      }
+    ],
     images: [
       {
         src: "assets/img/projects/smart-mocaf-01.webp",
@@ -171,9 +177,18 @@ window.PROJECTS = [
       en: "A web-based personal finance tracker for recording daily income and expenses with full CRUD functionality.",
       id: "Aplikasi manajemen keuangan pribadi berbasis web untuk mencatat pemasukan dan pengeluaran harian dengan fitur CRUD."
     },
-    highlight: "",
+    highlight: {
+      en: "Published in a SINTA 5 accredited journal (FIFO, Vol. 15 No. 2, 2023).",
+      id: "Dipublikasikan pada jurnal terakreditasi SINTA 5 (FIFO, Vol. 15 No. 2, 2023)."
+    },
     tags: ["PHP Native", "JavaScript", "MySQL", "HTML", "CSS"],
     repo: "https://github.com/AchmadDani/MoneyTracker",
+    links: [
+      {
+        label: { en: "Read Journal (SINTA 5)", id: "Baca Jurnal (SINTA 5)" },
+        url: "https://doi.org/10.22441/fifo.2023.v15i2.010"
+      }
+    ],
     images: [
       {
         src: "assets/img/projects/moneytracker-01.webp",
