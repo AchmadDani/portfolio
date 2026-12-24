@@ -65,6 +65,16 @@
     font-size: 14.5px;
   }
 
+  .intro-highlights {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .hl-badge {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
   .projects,
   .achievements {
     padding-bottom: 48px;

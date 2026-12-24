@@ -10,6 +10,10 @@
       "nav.back": "\u2190 Back",
       "intro.role": "Software Developer",
       "intro.status": "Available for opportunities \u00b7 Bandung",
+      "hl.intern": "11-Month Full Stack Intern",
+      "hl.paper": "Best Paper Award (ICDSG)",
+      "hl.award": "Competition Winner",
+      "hl.journal": "SINTA 5 Publication",
       "intro.bio":
         "Final-year Informatics student passionate about software engineering, particularly backend and full-stack web development. Experienced with Java Spring Boot, React, and REST APIs through projects and internships, covering system design, implementation, and integration. Committed to continuous learning and building practical software solutions.",
       "contact.email": "Get in touch",
@@ -56,6 +60,10 @@
       "nav.back": "\u2190 Kembali",
       "intro.role": "Software Developer",
       "intro.status": "Terbuka untuk peluang baru \u00b7 Bandung",
+      "hl.intern": "Magang Full Stack 11 Bulan",
+      "hl.paper": "Best Paper Award (ICDSG)",
+      "hl.award": "Juara Kompetisi",
+      "hl.journal": "Publikasi Jurnal SINTA 5",
       "intro.bio":
         "Mahasiswa tingkat akhir Teknik Informatika yang memiliki ketertarikan pada pengembangan perangkat lunak, khususnya backend dan full-stack web. Berpengalaman menggunakan Java Spring Boot, React, dan REST API melalui proyek serta magang, mulai dari perancangan, implementasi, hingga integrasi sistem. Berkomitmen untuk terus belajar dan membangun solusi perangkat lunak yang bermanfaat bagi pengguna.",
       "contact.email": "Hubungi saya",
@@ -101,7 +109,7 @@
     try {
       var saved = localStorage.getItem("lang");
       if (saved === "en" || saved === "id") return saved;
-    } catch (e) {}
+    } catch (e) { }
     return "en";
   }
 
@@ -146,7 +154,7 @@
   window.setLang = function (next) {
     if (next !== "en" && next !== "id") return;
     currentLang = next;
-    try { localStorage.setItem("lang", next); } catch (e) {}
+    try { localStorage.setItem("lang", next); } catch (e) { }
     applyDomTranslations();
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: currentLang } }));
   };

@@ -8,8 +8,8 @@ window.ACHIEVEMENTS = [
     },
     organizer: "The 2nd International Conference on Data Science and Geoinformatics (ICDSG) 2026",
     description: {
-      en: 'Awarded Best Paper for the research paper titled "Top-K Sparse Self-Attention Integration in Convolutional Neural Networks for Oil Palm Ripeness Grading".',
-      id: 'Penghargaan Best Paper untuk makalah berjudul "Top-K Sparse Self-Attention Integration in Convolutional Neural Networks for Oil Palm Ripeness Grading".'
+      en: 'Selected as one of the Best Papers out of 239 papers for the research titled "Top-K Sparse Self-Attention Integration in Convolutional Neural Networks for Oil Palm Ripeness Grading".',
+      id: 'Terpilih menjadi salah satu Best Paper dari total 239 paper melalui penelitian berjudul "Top-K Sparse Self-Attention Integration in Convolutional Neural Networks for Oil Palm Ripeness Grading".'
     },
     url: "https://www.icdsg.org/",
     urlLabel: "icdsg.org",
@@ -49,8 +49,8 @@ window.ACHIEVEMENTS = [
       id: "Kompetisi Innovillage 2025 by Telkom Indonesia"
     },
     description: {
-      en: "Won 2nd Place in the Food Security category with team Growify Tech through Smart Mocaf, an IoT-based automated cassava fermentation monitoring system.",
-      id: "Meraih Juara 2 kategori Kerawanan Pangan bersama tim Growify Tech melalui inovasi Smart Mocaf, sistem otomasi dan monitoring fermentasi singkong berbasis IoT."
+      en: "Won 2nd Place in the Food Security category out of 976 competing teams (4,555 participants across 130 universities and 29 provinces) with team Growify Tech through Smart Mocaf, an IoT-based automated cassava fermentation monitoring system.",
+      id: "Meraih Juara 2 kategori Kerawanan Pangan dari total 976 tim (4.555 peserta dari 130 universitas dan 29 provinsi) bersama tim Growify Tech melalui inovasi Smart Mocaf, sistem otomasi dan monitoring fermentasi singkong berbasis IoT."
     },
     url: "https://innovillage.id/",
     urlLabel: "innovillage.id",
